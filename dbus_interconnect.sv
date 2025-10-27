@@ -78,6 +78,7 @@ always_comb begin
             dbus_if_plic0.ss = 1'b1;
         end
         // other
+        default:;
     endcase
 
     if (halted) begin
@@ -132,6 +133,7 @@ always_comb begin
                 dbus_if_plic0.ss = 1'b1;
             end
             // other
+            default:;
         endcase
     end
 end

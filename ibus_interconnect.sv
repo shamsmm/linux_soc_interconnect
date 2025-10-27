@@ -40,6 +40,7 @@ module ibus_interconnect(
                 ibus_if_mem0.ss = 1'b1;
             end
             // crossbar
+            default:;
         endcase
     end
 endmodule
