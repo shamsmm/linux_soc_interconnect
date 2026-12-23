@@ -31,16 +31,18 @@ module ibus_interconnect(
         case(ibus_if_core0.addr[31:28])
             4'h2: begin
                 ibus_if_core0.bdone = ibus_if_rom0.bdone;
+                ibus_if_core0.berror = ibus_if_rom0.berror;
                 ibus_if_core0.rdata = ibus_if_rom0.rdata;
                 ibus_if_rom0.ss = 1'b1;
             end
             4'hF: begin
                 ibus_if_core0.bdone = ibus_if_mem0.bdone;
+                ibus_if_core0.berror = ibus_if_mem0.berror;
                 ibus_if_core0.rdata = ibus_if_mem0.rdata;
                 ibus_if_mem0.ss = 1'b1;
             end
             // crossbar
-            default:;
+            default: ibus_if_core0.berror = 1'b1; // nothing here to run
         endcase
     end
 endmodule
